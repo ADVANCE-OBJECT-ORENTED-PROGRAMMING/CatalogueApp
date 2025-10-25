@@ -1,11 +1,14 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.Collections;
 
 public class CatalogueApp extends JFrame {
 
     JPanel cardsPanel;
     JTextField searchField;
+
+    List<String[]> allItems = new ArrayList<>();
 
     public CatalogueApp() {
         setupFrame();
@@ -30,6 +33,8 @@ public class CatalogueApp extends JFrame {
         cardsPanel = new JPanel(new GridLayout(0, 3, 10, 10));
         cardsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
+        createItems();
+
         setLayout(new BorderLayout());
         add(searchPanel, BorderLayout.NORTH);
         add(new JScrollPane(cardsPanel), BorderLayout.CENTER);
@@ -48,8 +53,17 @@ public class CatalogueApp extends JFrame {
                 {"Book", "Interesting novel to read", "resources/Book.jpg"}
         };
 
-
+        Collections.addAll(allItems, items);
     }
+    public void displayCards(List<String[]> itemsToShow) {
+        cardsPanel.removeAll();
+        for (String[] item : itemsToShow) {
+            cardsPanel.add(createCard(item[0], item[1], item[2]));
+        }
+        cardsPanel.revalidate();
+        cardsPanel.repaint();
+    }
+
 
     public JPanel createCard(String title, String description, String imagePath) {
         JPanel card = new JPanel(new BorderLayout());
