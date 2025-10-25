@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.Collections;
 
 public class CatalogueApp extends JFrame {
 
@@ -34,4 +35,20 @@ public class CatalogueApp extends JFrame {
         add(new JScrollPane(cardsPanel), BorderLayout.CENTER);
 
     }
+
+    public void createItems() {
+        String[][] items = {
+                {"Laptop", "Powerful laptop for work and gaming", "resources/Macbook-laptop.png"},
+                {"Smartphone", "Latest smartphone with great camera", "resources/samsung.jpg"},
+                {"Headphones", "Wireless headphones with noise cancellation", "resources/Headphones.jpg"},
+                {"Camera", "Professional DSLR camera", "resources/camera.jpg"},
+                {"Watch", "Smart watch with health monitoring", "resources/Watch.png"},
+                {"Tablet", "Versatile tablet for entertainment", "resources/Tablet.jpg"},
+                {"Speaker", "Portable Bluetooth speaker", "resources/Speaker.jpg"},
+                {"Book", "Interesting novel to read", "resources/Book.jpg"}
+        };
+
+
+    }
+
 }
