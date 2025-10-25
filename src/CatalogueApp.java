@@ -51,4 +51,14 @@ public class CatalogueApp extends JFrame {
 
     }
 
-}
+    public JPanel createCard(String title, String description, String imagePath) {
+        JPanel card = new JPanel(new BorderLayout());
+        card.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+        card.setBackground(Color.WHITE);
+        card.setPreferredSize(new Dimension(200, 200));
+        
+
+        return card;
+    }
+
+    }
