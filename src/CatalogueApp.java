@@ -67,6 +67,15 @@ public class CatalogueApp extends JFrame {
                 JLabel.CENTER
         );
 
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 14));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
+        JButton viewButton = new JButton("View Details");
+
+        card.add(imageLabel, BorderLayout.NORTH);
+        card.add(titleLabel, BorderLayout.CENTER);
+        card.add(viewButton, BorderLayout.SOUTH);
+
 
         return card;
     }
