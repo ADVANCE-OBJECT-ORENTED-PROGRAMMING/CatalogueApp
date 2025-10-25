@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 public class CatalogueApp extends JFrame {
 
@@ -54,6 +55,7 @@ public class CatalogueApp extends JFrame {
         };
 
         Collections.addAll(allItems, items);
+        displayCards(allItems);
     }
     public void displayCards(List<String[]> itemsToShow) {
         cardsPanel.removeAll();
@@ -64,6 +66,19 @@ public class CatalogueApp extends JFrame {
         cardsPanel.repaint();
     }
 
+    public void filterCards() {
+        String query = searchField.getText().trim().toLowerCase();
+        List<String[]> filtered = new ArrayList<>();
+
+        for (String[] item : allItems) {
+            if (item[0].toLowerCase().contains(query) ||
+                    item[1].toLowerCase().contains(query)) {
+                filtered.add(item);
+            }
+        }
+
+        displayCards(filtered);
+    }
 
     public JPanel createCard(String title, String description, String imagePath) {
         JPanel card = new JPanel(new BorderLayout());
