@@ -56,7 +56,17 @@ public class CatalogueApp extends JFrame {
         card.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         card.setBackground(Color.WHITE);
         card.setPreferredSize(new Dimension(200, 200));
-        
+
+        ImageIcon icon = new ImageIcon(imagePath);
+        Image img = icon.getImage().getScaledInstance(150, 120, Image.SCALE_SMOOTH);
+        JLabel imageLabel = new JLabel(new ImageIcon(img));
+        imageLabel.setHorizontalAlignment(JLabel.CENTER);
+
+        JLabel titleLabel = new JLabel(
+                "<html><div style='text-align:center;'>" + title + "</div></html>",
+                JLabel.CENTER
+        );
+
 
         return card;
     }
