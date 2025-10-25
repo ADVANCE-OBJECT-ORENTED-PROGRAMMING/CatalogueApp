@@ -1,5 +1,7 @@
 import javax.swing.*;
+import javax.swing.event.*;
 import java.awt.*;
+import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -39,6 +41,12 @@ public class CatalogueApp extends JFrame {
         setLayout(new BorderLayout());
         add(searchPanel, BorderLayout.NORTH);
         add(new JScrollPane(cardsPanel), BorderLayout.CENTER);
+
+        searchField.getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) { filterCards(); }
+            public void removeUpdate(DocumentEvent e) { filterCards(); }
+            public void changedUpdate(DocumentEvent e) { filterCards(); }
+        });
 
     }
 
@@ -105,8 +113,28 @@ public class CatalogueApp extends JFrame {
         card.add(titleLabel, BorderLayout.CENTER);
         card.add(viewButton, BorderLayout.SOUTH);
 
+        card.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(MouseEvent e) {
+                card.setBorder(BorderFactory.createLineBorder(Color.BLUE, 2));
+            }
+            public void mouseExited(MouseEvent e) {
+                card.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+            }
+            public void mouseClicked(MouseEvent e) {
+                showDetails(title, description);
+            }
+        });
+
+        viewButton.addActionListener(e -> showDetails(title, description));
 
         return card;
     }
 
+    public void showDetails(String title, String description) {
+        JOptionPane.showMessageDialog(this,
+                "<html><b>" + title + "</b><br><br>" + description + "</html>",
+                "Item Details",
+                JOptionPane.INFORMATION_MESSAGE);
     }
+
+}
