@@ -129,6 +129,7 @@ public class CatalogueApp extends JFrame {
 
         return card;
     }
+    // Show details in a dialog
 
     public void showDetails(String title, String description) {
         JOptionPane.showMessageDialog(this,
